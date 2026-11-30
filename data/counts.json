@@ -1,0 +1,276 @@
+{
+ "counts": {
+  "alathiyur": {
+   "ml": 32
+  },
+  "ambalappuzha": {
+   "ml": 74
+  },
+  "annapoorna": {
+   "ml": 89
+  },
+  "attukal": {
+   "ml": 104
+  },
+  "ayyanar": {
+   "ta": 102
+  },
+  "ayyappan": {
+   "hi": 44,
+   "ml": 139,
+   "ta": 124
+  },
+  "bhadrakali": {
+   "ml": 83
+  },
+  "chakkulathukavu": {
+   "ml": 94
+  },
+  "chathan": {
+   "ml": 51
+  },
+  "chottanikkara": {
+   "ml": 76
+  },
+  "dakshinamurthy": {
+   "ml": 101,
+   "ta": 89
+  },
+  "devi": {
+   "hi": 103,
+   "ml": 108,
+   "ta": 121
+  },
+  "dhanvantari": {
+   "hi": 101,
+   "ml": 126
+  },
+  "ettumanoorappan": {
+   "ml": 65
+  },
+  "ganapathy": {
+   "hi": 132,
+   "ml": 144,
+   "ta": 112
+  },
+  "gulikan": {
+   "ml": 79
+  },
+  "guru": {
+   "ml": 150
+  },
+  "guruvayurappan": {
+   "ml": 76
+  },
+  "hanuman": {
+   "hi": 132,
+   "ml": 138,
+   "ta": 138
+  },
+  "haripad": {
+   "ml": 76
+  },
+  "kadampuzha": {
+   "ml": 59
+  },
+  "kali": {
+   "hi": 117,
+   "ml": 123,
+   "ta": 81
+  },
+  "karinkali": {
+   "ml": 30
+  },
+  "karuppasamy": {
+   "ta": 101
+  },
+  "kathivanoor": {
+   "ml": 114
+  },
+  "khatushyam": {
+   "hi": 150
+  },
+  "kirathamoorthy": {
+   "ml": 66
+  },
+  "kodungallur": {
+   "ml": 102
+  },
+  "kottarakkara": {
+   "ml": 72
+  },
+  "krishna": {
+   "hi": 126,
+   "ml": 125,
+   "ta": 96
+  },
+  "lakshmi": {
+   "hi": 116,
+   "ml": 121,
+   "ta": 108
+  },
+  "lokanarkavu": {
+   "ml": 64
+  },
+  "malikappuram": {
+   "ml": 68
+  },
+  "mariamman": {
+   "ta": 54
+  },
+  "mookambika": {
+   "ml": 63
+  },
+  "muchilot": {
+   "ml": 111
+  },
+  "murugan": {
+   "ml": 127,
+   "ta": 124
+  },
+  "muthappan": {
+   "ml": 99
+  },
+  "nagaraja": {
+   "ml": 150
+  },
+  "nagayakshi": {
+   "ml": 33
+  },
+  "narasimha": {
+   "hi": 82,
+   "ml": 129,
+   "ta": 117
+  },
+  "padmanabhan": {
+   "ml": 94
+  },
+  "parasurama": {
+   "ml": 33
+  },
+  "pottan": {
+   "ml": 128
+  },
+  "rajarajeshwari": {
+   "ml": 81,
+   "ta": 70
+  },
+  "rama": {
+   "hi": 139,
+   "ml": 113,
+   "ta": 117
+  },
+  "saibaba": {
+   "hi": 98,
+   "ml": 107,
+   "ta": 122
+  },
+  "saraswathi": {
+   "hi": 99,
+   "ml": 90,
+   "ta": 112
+  },
+  "shani": {
+   "hi": 100,
+   "ml": 83,
+   "ta": 129
+  },
+  "shiva": {
+   "hi": 149,
+   "ml": 150,
+   "ta": 134
+  },
+  "thriprayar": {
+   "ml": 82
+  },
+  "vadakkunnathan": {
+   "ml": 25
+  },
+  "vaikathappan": {
+   "ml": 26
+  },
+  "vaishnodevi": {
+   "hi": 114
+  },
+  "venkateswara": {
+   "hi": 106,
+   "ta": 65
+  },
+  "vettakkorumakan": {
+   "ml": 81
+  },
+  "vishnu": {
+   "hi": 127,
+   "ml": 93,
+   "ta": 110
+  },
+  "vishnumaya": {
+   "ml": 108
+  },
+  "vishnumoorthi": {
+   "ml": 113
+  }
+ },
+ "covers": {
+  "alathiyur": "dUaGf08iP2s",
+  "ambalappuzha": "vrQzJJ3tI7k",
+  "annapoorna": "ZuW2-cx49Gc",
+  "attukal": "7AbEzXXY29Q",
+  "ayyanar": "7pDLI_sD1bc",
+  "ayyappan": "Ua9rgYlUhUk",
+  "bhadrakali": "1wvRMaMrEY8",
+  "chakkulathukavu": "k5jQjfELLq0",
+  "chathan": "gbd2SM3U7Vo",
+  "chottanikkara": "mFNmMhckpxU",
+  "dakshinamurthy": "BbYFAWb4Zjo",
+  "devi": "RCbNqz8YDWE",
+  "dhanvantari": "Wd-1yyNrO7c",
+  "ettumanoorappan": "khgztP1RMEg",
+  "ganapathy": "d6c0AEAzG4g",
+  "gulikan": "jKuLPH1fD9Y",
+  "guru": "Yn0m-BtdpZ8",
+  "guruvayurappan": "EUItePLKQiE",
+  "hanuman": "mPRlu6jowM8",
+  "haripad": "7zKZziYPVzo",
+  "kadampuzha": "Rzr_ni3I2Jk",
+  "kali": "QNQFXoM1K0M",
+  "karinkali": "1UvWgRiMbbA",
+  "karuppasamy": "gfStH1xQHoU",
+  "kathivanoor": "Zq5Ui0gwbZs",
+  "khatushyam": "bpQUQ0_eYKU",
+  "kirathamoorthy": "2MEfApP1nLU",
+  "kodungallur": "eNW6vEpxOQI",
+  "kottarakkara": "-lMbRPwFRhE",
+  "krishna": "Q03TKEReMf0",
+  "lakshmi": "m2Ez2ymJhOE",
+  "lokanarkavu": "tJtVYZT1ZVw",
+  "malikappuram": "B3WuJIaD4MQ",
+  "mariamman": "Lp4WSe_p5zQ",
+  "mookambika": "xipST4S094Q",
+  "muchilot": "XzfX8_07fjA",
+  "murugan": "2cca67RAr1A",
+  "muthappan": "jHZ8Nq-rT7Q",
+  "nagaraja": "6E3JdlH76DA",
+  "nagayakshi": "FHhZYuLNd7A",
+  "narasimha": "5aXpvtVxNBc",
+  "padmanabhan": "uo3yxv25DCw",
+  "parasurama": "tu7dfpXJZAA",
+  "pottan": "RaIBliDJy_w",
+  "rajarajeshwari": "4o5NQqErvKc",
+  "rama": "O-pi1eEQBzY",
+  "saibaba": "Y4QAOie8_Ow",
+  "saraswathi": "n832AtRaHRI",
+  "shani": "AA7I1aJOUNU",
+  "shiva": "M4mcs7B-5TU",
+  "thriprayar": "zhpSu0Kz-ZM",
+  "vadakkunnathan": "0Qfiqrie-q4",
+  "vaikathappan": "qQykVF57L2g",
+  "vaishnodevi": "OrxMcTzBHzM",
+  "venkateswara": "nrSwehewqyg",
+  "vettakkorumakan": "sBKhKnjdd0Y",
+  "vishnu": "uo3yxv25DCw",
+  "vishnumaya": "0zboApJzZ8Y",
+  "vishnumoorthi": "p1Of4M467UQ"
+ },
+ "updated": "2026-11-29T17:40:47+00:00"
+}
