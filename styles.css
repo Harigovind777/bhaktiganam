@@ -269,7 +269,18 @@ main {
 
 .page-head .h1-en { font-size: 2rem; }
 
-.credits-link { margin-top: 40px; font-size: 0.95rem; color: var(--sandal-dim); }
+.credits-link { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 40px; font-size: 0.95rem; }
+.credits-link a, .noads-link a { display: inline-block; padding: 10px 0; color: var(--sandal-dim); }
+.noads-link { margin: 0; font-size: 0.95rem; }
+
+/* ---------- Play without ads ---------- */
+
+.howto { max-width: 62ch; margin-top: 30px; }
+.howto h2 { margin: 0 0 10px; font-size: 1.25rem; color: var(--brass); }
+.steps, .facts { margin: 0; padding-left: 1.4em; line-height: 1.6; }
+.steps li, .facts li { padding: 5px 0; }
+.steps li::marker { color: var(--brass); font-weight: 700; }
+.howto .note { margin-top: 12px; }
 
 .credits { list-style: none; margin: 0; padding: 0; max-width: 760px; }
 .credit {

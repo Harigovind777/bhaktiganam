@@ -126,13 +126,14 @@ function renderHome() {
       <label class="visually-hidden" for="find">Search for a god</label>
       <input id="find" type="search" placeholder="Search a god: Shiva, ശിവൻ" autocomplete="off" enterkeyhint="search">
     </div>
+    <p class="noads-link"><a href="#/no-ads">Play without ads using YouTube Premium</a></p>
     <section class="group group--featured" aria-labelledby="g-temple">
       <h2 id="g-temple"><span lang="en">Our temple</span><span class="native">നമ്മുടെ ക്ഷേത്രം</span></h2>
       <ul class="tiles tiles--featured">${featured}</ul>
     </section>
     ${groups}
     <p class="empty-search" hidden>No god found with that name. Try the Malayalam name or a shorter spelling.</p>
-    <p class="credits-link"><a href="#/credits">Picture credits</a></p>`;
+    <p class="credits-link"><a href="#/no-ads">Play without ads</a><a href="#/credits">Picture credits</a></p>`;
 
   $('#find').addEventListener('input', (e) => {
     const q = e.target.value.trim().toLowerCase();
@@ -251,6 +252,54 @@ function renderCredits() {
     <ul class="credits">${rows}</ul>`;
 }
 
+function renderNoAds() {
+  page = null;
+  document.title = 'Play without ads: Bhaktiganam';
+  main.innerHTML = `
+    <a class="back" href="#/">${ICON_BACK}All gods</a>
+    <header class="page-head"><div>
+      <h1 lang="en" class="h1-en">Play without ads</h1>
+      <p>For a phone signed in to YouTube Premium</p>
+    </div></header>
+    <p class="note">This website has no sign-in of its own. The songs play through YouTube, and YouTube checks
+    who is signed in on this phone's browser. Sign in there once with a YouTube Premium account and the ads stop
+    here too. Your password goes only to Google, never to this website.</p>
+
+    <section class="howto" aria-labelledby="h-android">
+      <h2 id="h-android">Android phone, in Chrome</h2>
+      <ol class="steps">
+        <li>Open Chrome, type <strong>youtube.com</strong> in the address bar and press Go.
+          Typing it keeps you in Chrome instead of opening the YouTube app.</li>
+        <li>Tap <strong>Sign in</strong> at the top right and choose the account that has Premium.
+          If your photo is already there, you are signed in.</li>
+        <li>Come back to Bhaktiganam in Chrome and play a song.</li>
+      </ol>
+      <p class="note">If the YouTube app opens anyway: in the phone's Settings, open Apps, then YouTube, then
+      Open by default, and turn off <strong>Open supported links</strong>. Then try again.</p>
+    </section>
+
+    <section class="howto" aria-labelledby="h-iphone">
+      <h2 id="h-iphone">iPhone, in Safari</h2>
+      <ol class="steps">
+        <li>Open Settings, then Safari, and turn off <strong>Prevent Cross-Site Tracking</strong>.
+          On newer iPhones Safari is inside Settings, Apps. Without this, Safari hides the sign-in from the player here.</li>
+        <li>In Safari, go to <strong>youtube.com</strong> and sign in with the Premium account.</li>
+        <li>Come back to Bhaktiganam in Safari and play a song.</li>
+      </ol>
+    </section>
+
+    <section class="howto" aria-labelledby="h-know">
+      <h2 id="h-know">Good to know</h2>
+      <ul class="facts">
+        <li>It needs full YouTube Premium. Premium Lite and YouTube Music Premium still show ads before songs.</li>
+        <li>Sign in and play songs in the same browser. Being signed in to the YouTube app doesn't count.</li>
+        <li>Still seeing ads in Chrome? Open Chrome's Settings, then Site settings, then Third-party cookies,
+          and choose <strong>Allow third-party cookies</strong>.</li>
+        <li>Sign in only on a phone you own. The same sign-in also opens that account's Gmail and Photos.</li>
+      </ul>
+    </section>`;
+}
+
 function shuffled(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -303,6 +352,7 @@ function route() {
   const [id, slug] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   const god = id && gods.get(id);
   if (id === 'credits') renderCredits();
+  else if (id === 'no-ads') renderNoAds();
   else if (!god) renderHome();
   else if (slug && LANG_BY_SLUG[slug]) renderList(god, LANG_BY_SLUG[slug]);
   else renderGod(god);
