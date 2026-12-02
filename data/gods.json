@@ -12,8 +12,8 @@
     { "id": "muthappan" }
   ],
   "groups": [
-    { "id": "shiva", "name": "Shiva family", "native": "ശിവൻ" },
-    { "id": "vishnu", "name": "Vishnu family", "native": "വിഷ്ണു" },
+    { "id": "shiva", "name": "Shiva family", "native": "ശിവൻ", "keywords": "shiva shiv siva sivan mahadev ശിവ ശിവൻ மகாதேவ் சிவன் शिव" },
+    { "id": "vishnu", "name": "Vishnu family", "native": "വിഷ്ണു", "keywords": "vishnu narayana വിഷ്ണു നാരായണ விஷ்ணு विष्णु" },
     { "id": "ganapathy", "name": "Ganapathy, Murugan, Ayyappan and Hanuman", "native": "ഗണപതി, മുരുകൻ, അയ്യപ്പൻ, ഹനുമാൻ" },
     { "id": "devi", "name": "Devi and Bhagavathy", "native": "ദേവി" },
     { "id": "kavu", "name": "Chathan, Naga and kavu", "native": "കാവ്" },

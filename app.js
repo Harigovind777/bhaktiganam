@@ -42,6 +42,15 @@ let routeToken = 0;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Malayalam chillu letters (ൻ ർ ൽ ൾ ൺ ൿ) can be typed two ways; phones differ.
+// Fold both ways to the same text so search finds the god either way.
+const CHILLU = [['ണ്\u200d', 'ൺ'], ['ന്\u200d', 'ൻ'], ['ര്\u200d', 'ർ'], ['ല്\u200d', 'ൽ'], ['ള്\u200d', 'ൾ'], ['ക്\u200d', 'ൿ']];
+function fold(text) {
+  let t = String(text ?? '').normalize('NFC');
+  for (const [from, to] of CHILLU) t = t.split(from).join(to);
+  return t.replace(/[\u200c\u200d]/g, '').toLowerCase();
+}
+
 function scriptLang(text) {
   if (/[஀-௿]/.test(text)) return 'ta';
   if (/[ऀ-ॿ]/.test(text)) return 'hi';
@@ -83,8 +92,9 @@ function toast(message, action) {
 /* ---------- Pages ---------- */
 
 function searchText(god, extra = {}) {
-  return [god.id, god.en, god.native, god.sub, extra.label, extra.native, extra.sub, ...(god.match || [])]
-    .filter(Boolean).join(' ').toLowerCase();
+  const group = config.groups.find((g) => g.id === god.group);
+  return fold([god.id, god.en, god.native, god.sub, extra.label, extra.native, extra.sub, group?.keywords, ...(god.match || [])]
+    .filter(Boolean).join(' '));
 }
 
 function godPicture(god, cls = 'god-img') {
@@ -136,7 +146,7 @@ function renderHome() {
     <p class="credits-link"><a href="#/no-ads">Play without ads</a><a href="#/credits">Picture credits</a></p>`;
 
   $('#find').addEventListener('input', (e) => {
-    const q = e.target.value.trim().toLowerCase();
+    const q = fold(e.target.value.trim());
     let any = false;
     main.querySelectorAll('.group').forEach((section) => {
       const isFeatured = section.classList.contains('group--featured');
@@ -309,6 +319,19 @@ function shuffled(arr) {
   return a;
 }
 
+function setListCount() {
+  const el = $('#list-count');
+  if (el && page) el.textContent = `${page.songs.length} ${LANGS[page.lang].en} songs of ${page.god.en}`;
+}
+
+// Takes a song off the list on screen, if that list is showing.
+function dropRow(id, god, lang) {
+  if (!page || page.god.id !== god || page.lang !== lang) return;
+  document.querySelector(`.song[data-id="${id}"]`)?.remove();
+  page.songs = page.songs.filter((s) => s.id !== id);
+  setListCount();
+}
+
 main.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-act]');
   if (!btn || !page) return;
@@ -316,7 +339,13 @@ main.addEventListener('click', (e) => {
   const act = btn.dataset.act;
 
   if (act === 'play') {
-    const i = page.songs.findIndex((s) => s.id === btn.dataset.id);
+    const id = btn.dataset.id;
+    // Tapping the song that is already on: carry on from where it is, don't restart it.
+    if (player.current()?.id === id && player.ctx?.god === ctx.god && player.ctx?.lang === ctx.lang) {
+      if (!player.playing) player.toggle();
+      return;
+    }
+    const i = page.songs.findIndex((s) => s.id === id);
     if (i >= 0) player.start(page.songs, i, ctx);
   } else if (act === 'playall') {
     player.start(page.songs, 0, ctx);
@@ -324,18 +353,21 @@ main.addEventListener('click', (e) => {
     player.start(shuffled(page.songs), 0, ctx);
   } else if (act === 'hide') {
     const id = btn.dataset.id;
+    const { god, lang } = page;
     hidden.add(id);
     store.set('hidden', [...hidden]);
-    btn.closest('.song').remove();
-    page.songs = page.songs.filter((s) => s.id !== id);
-    $('#list-count').textContent = `${page.songs.length} ${LANGS[page.lang].en} songs of ${page.god.en}`;
+    dropRow(id, god.id, lang);
     toast('Song hidden on this phone', {
       label: 'Undo',
       run() {
         hidden.delete(id);
         store.set('hidden', [...hidden]);
-        const y = scrollY;
-        renderList(page.god, page.lang).then(() => scrollTo(0, y));
+        // Put it back on screen only if that list is still the one showing.
+        if (page && page.god.id === god.id && page.lang === lang) {
+          const y = scrollY;
+          const token = routeToken;
+          renderList(god, lang).then(() => { if (token === routeToken) scrollTo(0, y); });
+        }
       },
     });
   } else if (act === 'unhide') {
@@ -347,16 +379,30 @@ main.addEventListener('click', (e) => {
 
 /* ---------- Router ---------- */
 
-function route() {
-  routeToken++;
+// Each page remembers how far down it was scrolled, so Back returns to the
+// same spot (for example the god you just opened) instead of the top.
+history.scrollRestoration = 'manual';
+let scrollSaveTimer;
+function saveScroll() {
+  clearTimeout(scrollSaveTimer);
+  try { history.replaceState({ ...(history.state || {}), y: Math.round(scrollY) }, ''); } catch { /* too many calls */ }
+}
+addEventListener('scroll', () => { clearTimeout(scrollSaveTimer); scrollSaveTimer = setTimeout(saveScroll, 250); }, { passive: true });
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) saveScroll(); }, true);
+
+async function route(first) {
+  const token = ++routeToken;
+  const y = history.state?.y || 0;
   const [id, slug] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   const god = id && gods.get(id);
   if (id === 'credits') renderCredits();
   else if (id === 'no-ads') renderNoAds();
   else if (!god) renderHome();
-  else if (slug && LANG_BY_SLUG[slug]) renderList(god, LANG_BY_SLUG[slug]);
+  else if (slug && LANG_BY_SLUG[slug]) { scrollTo(0, 0); await renderList(god, LANG_BY_SLUG[slug]); }
   else renderGod(god);
-  scrollTo(0, 0);
+  if (token !== routeToken) return;
+  scrollTo(0, y);
+  if (first !== true) main.focus({ preventScroll: true });
 }
 
 /* ---------- Player ---------- */
@@ -371,7 +417,10 @@ const ui = {
   next: $('#btn-next'),
   repeat: $('#btn-repeat'),
   shield: $('#shield'),
+  poster: $('#poster'),
 };
+// Off screen until a song is chosen: keep its buttons out of reach of Tab too.
+ui.bar.inert = true;
 
 const player = {
   yt: null,
@@ -406,8 +455,8 @@ const player = {
     this.userPaused = false;
     this.interrupted = false;
     this.resumeAt = 0;
+    this.show(); // bring the player on screen before the video starts loading in it
     this.load(song.id, 0);
-    this.show();
     this.save(0);
   },
 
@@ -415,7 +464,15 @@ const player = {
     if (!this.ready) { this.pending = { id, start }; return; }
     this.loadedId = id;
     this.yt.loadVideoById({ videoId: id, startSeconds: start || 0 });
+    this.syncPoster();
     this.checkStarted();
+  },
+
+  // Until the song is loaded into the player, show its picture instead of
+  // the empty YouTube player.
+  syncPoster() {
+    const song = this.current();
+    ui.poster.hidden = !song || (this.ready && this.loadedId === song.id);
   },
 
   // iPhones refuse to start sound that wasn't started by a tap, for example
@@ -485,6 +542,10 @@ const player = {
     const song = this.current();
     if (!song) return;
     ui.bar.classList.add('is-active');
+    ui.bar.inert = false;
+    const thumb = `https://i.ytimg.com/vi/${song.id}/mqdefault.jpg`;
+    if (ui.poster.getAttribute('src') !== thumb) ui.poster.src = thumb;
+    this.syncPoster();
     ui.title.textContent = song.t;
     ui.title.href = href(this.ctx.god, this.ctx.lang);
     ui.sub.textContent = `${this.ctx.name}, ${LANGS[this.ctx.lang].en}`;
@@ -580,7 +641,7 @@ const player = {
     if ([100, 101, 150].includes(code)) {
       broken.add(song.id);
       store.set('broken', [...broken]);
-      document.querySelector(`.song[data-id="${song.id}"]`)?.remove();
+      dropRow(song.id, this.ctx.god, this.ctx.lang);
     }
     this.errors++;
     if (this.errors >= Math.min(this.queue.length, 6)) {
@@ -661,11 +722,18 @@ async function init() {
   yt.src = 'https://www.youtube.com/iframe_api';
   document.head.append(yt);
 
-  const [godsData, countsData, imagesData] = await Promise.all([
-    fetch('data/gods.json').then((r) => r.json()),
-    fetch('data/counts.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('data/images.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-  ]);
+  let godsData, countsData, imagesData;
+  try {
+    [godsData, countsData, imagesData] = await Promise.all([
+      fetch('data/gods.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch('data/counts.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch('data/images.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    ]);
+  } catch {
+    main.innerHTML = `<p class="note">The list of gods didn't load. Check the internet connection, then try again.</p>
+      <button class="btn btn--primary" type="button" onclick="location.reload()">Try again</button>`;
+    return;
+  }
   config = godsData;
   counts = countsData.counts || {};
   covers = countsData.covers || {};
@@ -673,7 +741,7 @@ async function init() {
   config.gods.forEach((g) => gods.set(g.id, g));
 
   window.addEventListener('hashchange', route);
-  route();
+  route(true);
   player.restore();
 }
 
