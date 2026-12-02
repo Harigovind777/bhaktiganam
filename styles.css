@@ -28,7 +28,7 @@ body {
     var(--teak);
   color: var(--sandal);
   font: 400 1.125rem/1.55 var(--font);
-  padding-bottom: calc(var(--player-h) + 24px);
+  padding-bottom: calc(var(--player-h) + 34px + env(safe-area-inset-bottom));
 }
 
 :lang(ta) { font-family: "Mukta Malar", var(--font); }
@@ -447,9 +447,9 @@ main {
 
 .player {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
   z-index: 10;
   display: grid;
   grid-template-columns: 128px 1fr;
@@ -459,19 +459,31 @@ main {
     "note note";
   column-gap: 14px;
   align-items: center;
-  padding: 18px 16px calc(10px + env(safe-area-inset-bottom));
+  padding: 20px 16px 12px;
+  border-radius: 26px;
+  overflow: hidden;
   background: var(--teak-deep);
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
-  transform: translateY(105%);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  transform: translateY(calc(100% + 40px));
   visibility: hidden;
   transition: transform 0.35s ease, visibility 0s linear 0.35s;
 }
 .player::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
+  inset: 0 26px auto;
   height: 6px;
   background: linear-gradient(var(--brass) 0 2px, transparent 2px 4px, var(--brass-deep) 4px 5px, transparent 5px);
+}
+/* Liquid glass (liquid-glass.js): Chrome bends the page behind the player,
+   Safari frosts it. Dark tint keeps the song title readable over pictures. */
+.player[data-glass="refract"],
+.player[data-glass="frost"] {
+  background: rgba(21, 13, 8, 0.64);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 236, 200, 0.22),
+    inset 0 0 0 1px rgba(255, 236, 200, 0.1);
 }
 .player.is-active { transform: none; visibility: visible; transition: transform 0.35s ease; }
 
@@ -595,8 +607,9 @@ body.is-playing .ctl--play .i-pause { display: block; }
     grid-template-areas:
       "video info controls"
       "note note note";
-    padding-left: max(24px, calc((100vw - 1040px) / 2 + 20px));
-    padding-right: max(24px, calc((100vw - 1040px) / 2 + 20px));
+    left: max(16px, calc((100vw - 1040px) / 2 + 4px));
+    right: max(16px, calc((100vw - 1040px) / 2 + 4px));
+    padding: 16px 22px;
   }
   .player-video { width: 176px; }
   .player-controls { margin-top: 0; }
@@ -607,7 +620,7 @@ body.is-playing .ctl--play .i-pause { display: block; }
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--player-h) + 16px);
+  bottom: calc(var(--player-h) + 26px + env(safe-area-inset-bottom));
   z-index: 11;
   display: flex;
   align-items: center;

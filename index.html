@@ -61,5 +61,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js" defer></script>
+  <script type="module">
+    import { liquidGlass } from './liquid-glass.js';
+    // Bending the picture costs more to draw than frosting it, so phones
+    // with little memory get frosted glass.
+    liquidGlass(document.getElementById('player'), {
+      radius: 26, bevel: 18, scale: 36, aberration: 3, frost: 2.5, saturate: 1.6,
+      frostFilter: 'blur(20px) saturate(1.4)',
+      refract: (navigator.deviceMemory || 4) >= 4,
+    });
+  </script>
 </body>
 </html>
